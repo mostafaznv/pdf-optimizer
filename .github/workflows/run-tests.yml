@@ -16,8 +16,10 @@ jobs:
         include:
           - laravel: 10.*
             testbench: 8.*
+            composer-flags: --no-security-blocking
           - laravel: 11.*
             testbench: 9.*
+            composer-flags: --no-security-blocking
           - laravel: 12.*
             testbench: 10.*
           - laravel: 13.*
@@ -26,6 +28,9 @@ jobs:
             laravel: 10.*
             testbench: 8.*
             os: ubuntu-22.04
+            composer-flags: --no-security-blocking
+            dependency-version: prefer-stable
+            coverage: none
         exclude:
           - laravel: 10.*
             php: 8.5
@@ -71,8 +76,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction
-          composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-suggest
+          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction ${{ matrix.composer-flags }}
+          composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction ${{ matrix.composer-flags }}
 
       - name: Check Laravel version
         run: composer show -i | grep laravel/framework
